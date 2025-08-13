@@ -1,0 +1,16 @@
+# Fantasy Football Bot Dependencies
+
+# Core dependencies (compatible versions)
+discord.py==1.7.3
+PyYAML==6.0
+requests==2.28.1
+aiohttp>=3.6.0,<3.8.0
+
+# Additional dependencies for future features
+beautifulsoup4==4.11.1
+lxml==4.9.1
+python-dateutil==2.8.2
+
+# Alternative: Use newer discord.py (uncomment if you upgrade to Python 3.8+)
+# discord.py==2.3.2
+# aiohttp==3.8.6

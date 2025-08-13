@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  fantasy-bot:
+    build: .
+    container_name: fantasy-football-bot
+    restart: unless-stopped
+    
+    # Environment variables (optional - you can also use config.yaml)
+    environment:
+      - TZ=America/Los_Angeles  # Set your timezone
+      
+    # Persistent storage for database and logs
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml:ro  # Read-only config mount
+      
+    # Optional: Limit resources
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.1'
+          memory: 128M
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sqlite3; conn = sqlite3.connect('/app/data/fantasy_bot.db'); conn.execute('SELECT 1'); conn.close()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
